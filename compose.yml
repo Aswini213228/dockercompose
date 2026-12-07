@@ -16,7 +16,7 @@ services:
     ports:
       - "1234:8080"
     deploy:
-      replicas: 3
+      replicas: 1
     networks:
       - appnetwork
       - dbnetwork
