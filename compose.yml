@@ -8,7 +8,8 @@ services:
     deploy:
       replicas: 1
     networks:
-      - mynetwork
+      - appnetwork
+      - dbnetwork
 
   application:
     image: appimage:latest
@@ -16,11 +17,12 @@ services:
       - "1234:8080"
     deploy:
       replicas: 3
-    depends_on:
-      - devopsdb
     networks:
       - mynetwork
+      - devopsdb
 
 networks:
-  mynetwork:
-    driver: overlay
+  appnetwork:
+    driver: bridge
+  dbnetwork:
+    driver: bridge
