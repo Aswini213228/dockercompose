@@ -19,7 +19,7 @@ services:
       replicas: 3
     networks:
       - appnetwork
-      - devopsdb
+      - dbnetwork
 
 networks:
   appnetwork:
